@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pueblo Loco Track — La Calera, Cundinamarca</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="contenedor nav-flex">
+      <a href="#inicio" class="logo-marca">Pueblo Loco<br /><span>Track</span></a>
+      <nav class="nav-links" aria-label="Navegación principal">
+        <a href="#inicio">INICIO</a>
+        <a href="#actividades">ACTIVIDADES</a>
+        <a href="#nosotros">NOSOTROS</a>
+      </nav>
+      <a href="#reservar" class="btn-rojo">RESERVAR</a>
+    </div>
+  </header>
+
+  <main class="contenedor">
+    <!-- INICIO / HERO -->
+    <section id="inicio" class="hero-grid">
+      <div class="hero-izq">
+        <p class="sub-ubicacion">La Calera, Cundinamarca</p>
+        <h1 class="hero-titulo">VIVE LA<br />EXPERIENCIA<br /><span class="texto-rojo">AL EXTREMO</span></h1>
+        <p class="hero-desc">Descubre Nuestras Actividades y Preparate Para Tu Proxima Aventura. Pago presencial en el punto físico.</p>
+        <a href="#reservar" class="btn-rojo btn-lg">Reservar Ahora →</a>
+        <p class="lema-corto">Naturaleza / Adrenalina / Libertad</p>
+        <div class="pie-comienza">
+          <span class="linea-roja"></span>
+          <p class="comienza-txt">Tu Aventura<br /><strong>COMIENZA AQUÍ</strong></p>
+        </div>
+      </div>
+
+      <div class="hero-centro">
+        <div class="banner-foto">
+          <img src="img/portada.jpg" alt="Más que actividades, es libertad — Pueblo Loco Track" />
+          <div class="overlay-hero">
+            <h2>MÁS QUE ACTIVIDADES,<br /><span class="texto-rojo">ES LIBERTAD</span></h2>
+          </div>
+        </div>
+      </div>
+
+      <aside class="hero-der">
+        <p class="etiqueta-pequena">NUESTRAS</p>
+        <h2 class="titulo-lateral">ACTIVIDADES</h2>
+        <div class="mini-card">
+          <img src="img/cuatrimotos.jpg" alt="Cuatrimotos" />
+          <div>
+            <h3>CUATRIMOTOS</h3>
+            <p>Aventura Sobre Ruedas</p>
+            <a href="#actividades" class="link-ver">VER ACTIVIDAD →</a>
+          </div>
+        </div>
+        <div class="mini-card">
+          <img src="img/simulador.jpg" alt="Simulador" />
+          <div>
+            <h3>SIMULADOR</h3>
+            <p>Vive la Experiencia Virtual</p>
+            <a href="#actividades" class="link-ver">VER ACTIVIDAD →</a>
+          </div>
+        </div>
+      </aside>
+    </section>
+
+    <div class="pasos-barra">
+      <div class="paso-item"><span>①</span><strong>ELIGE</strong><small>TU ACTIVIDAD</small></div>
+      <div class="paso-item"><span>②</span><strong>RESERVA</strong><small>TU VISITA</small></div>
+      <div class="paso-item"><span>③</span><strong>DISFRUTA</strong><small>TU AVENTURA</small></div>
+    </div>
+
+    <!-- CATÁLOGO DE ACTIVIDADES -->
+    <section id="actividades" class="bloque-seccion">
+      <div class="encabezado-seccion">
+        <span class="pildora-titulo">NUESTRAS ACTIVIDADES</span>
+        <p>Descubre Las Actividades De <strong>Pueblo Loco Track</strong> — Pago presencial en el punto físico</p>
+      </div>
+
+      <div id="gridActividades" class="grid-dos-col"></div>
+    </section>
+
+    <!-- SELECCIÓN MÚLTIPLE Y FORMULARIO DE PRERESERVA / RESERVA -->
+    <section id="reservar" class="bloque-seccion">
+      <div class="encabezado-seccion">
+        <span class="pildora-titulo">PRERESERVA / RESERVA</span>
+        <p>Selecciona una o varias actividades y haz clic en <strong>CONTINUAR</strong></p>
+      </div>
+
+      <div id="selectorActividades" class="grid-seleccion"></div>
+
+      <div class="barra-continuar">
+        <p id="resumenSeleccion">Actividades seleccionadas: ninguna</p>
+        <button type="button" id="btnContinuarReserva" class="btn-indigo">CONTINUAR</button>
+      </div>
+
+      <div id="panelFormularioVisita" class="panel-reserva oculto">
+        <h3>Pueblo <span class="texto-rojo">Loco</span> Track Reservas</h3>
+        <form id="formVisita" class="form-oscuro">
+          <label for="tipoVisita">Tipo de visita</label>
+          <select id="tipoVisita" required>
+            <option value="PRERESERVA">Prereserva (Fin de semana / Festivo)</option>
+            <option value="RESERVA">Reserva (Entre semana — mín. 3 días de anticipación)</option>
+          </select>
+
+          <label for="documento">Documento.</label>
+          <input type="text" id="documento" placeholder="Ingresa Tu Numero De Documento." required />
+
+          <label for="telefono">Teléfono de contacto</label>
+          <input type="tel" id="telefono" placeholder="Ingresa tu número de teléfono." required />
+
+          <label for="fechaVisita">¿Cuando Quieres Venir a Pueblo Loco?</label>
+          <input type="date" id="fechaVisita" required />
+
+          <div id="bloqueHora" class="oculto">
+            <label for="horaLlegada">¿A Que Hora Vas a Venir a Pueblo Loco? (08:30 a 17:00)</label>
+            <input type="time" id="horaLlegada" min="08:30" max="17:00" />
+          </div>
+
+          <label for="numPersonas">¿Para Cuantas Personas Es La Reserva?</label>
+          <input type="number" id="numPersonas" min="1" placeholder="Ingresa el numero de personas." required />
+
+          <button type="submit" class="btn-indigo">ENVIAR RESERVA</button>
+        </form>
+        <div id="resultadoCodigo" class="caja-codigo oculto"></div>
+      </div>
+
+      <!-- CONSULTAR, EDITAR O CANCELAR CON CÓDIGO DE GESTIÓN -->
+      <div id="gestion-visita" class="panel-gestion">
+        <h3>Consultar, Editar o Cancelar con Código de Gestión</h3>
+        <div class="fila-consulta">
+          <input type="text" id="inputCodigoConsulta" placeholder="Ej: PLT-4821" />
+          <button type="button" id="btnBuscarCodigo" class="btn-rojo">BUSCAR CÓDIGO</button>
+        </div>
+        <div id="detalleVisitaGestion" class="detalle-gestion"></div>
+      </div>
+    </section>
+
+    <!-- NOSOTROS, GALERÍA DE GUÍAS, RESEÑAS Y REDES SOCIALES -->
+    <section id="nosotros" class="bloque-seccion">
+      <div class="encabezado-seccion">
+        <span class="pildora-titulo">NOSOTROS, GALERÍA Y RESEÑAS</span>
+        <p>Operación en La Calera, fotos cargadas por guías, reseñas y redes sociales</p>
+      </div>
+
+      <div class="grid-dos-col">
+        <article class="tarjeta-actividad">
+          <img src="img/portada.jpg" alt="Galería de guías en Pueblo Loco Track" />
+          <div class="info-tarjeta">
+            <h3>NOSOTROS Y GALERÍA DE GUÍAS</h3>
+            <p class="desc-tarjeta">Aventura en La Calera con fotografías registradas por los guías según la actividad realizada.</p>
+            <ul class="lista-simple">
+              <li>Cuatrimotos y Buggy — Pista de aventura</li>
+              <li>Paintball — Campo táctico</li>
+              <li>Parapente — Zona de despegue</li>
+            </ul>
+            <div class="redes-contacto">
+              <a href="https://www.instagram.com/puebloloco_track/" target="_blank" rel="noopener noreferrer" class="btn-pill-oscuro">Instagram: puebloloco_track</a>
+              <a href="https://www.tiktok.com/@puebloloco_track" target="_blank" rel="noopener noreferrer" class="btn-pill-oscuro">TikTok: @puebloloco_track</a>
+              <a href="https://wa.me/573192329866" target="_blank" rel="noopener noreferrer" class="btn-pill-oscuro">WhatsApp: +57 3192329866</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="tarjeta-actividad">
+          <div class="info-tarjeta">
+            <h3>RESEÑAS DE VISITANTES</h3>
+            <p class="desc-tarjeta">Opiniones de clientes que completaron y pagaron su actividad en el punto físico.</p>
+            <div id="listaResenasPublicas" class="lista-resenas"></div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- FORMULARIO DE RESEÑA POR QR: OCULTO HASTA ESCANEAR EL QR -->
+    <section id="resena-qr" class="bloque-seccion oculto">
+      <div class="encabezado-seccion">
+        <span class="pildora-titulo">RESEÑA POR CÓDIGO QR (ACCESO QR ACTIVO)</span>
+        <p>Código escaneado: <strong id="etiquetaQrActivo"></strong> — Pago presencial verificado. Al enviar, se bloquea y pasa a revisión del administrador.</p>
+      </div>
+
+      <form id="formResenaQr" class="form-oscuro">
+        <label for="calificacionQr">Calificación (1 a 5)</label>
+        <select id="calificacionQr" required>
+          <option value="5">5 - Excelente</option>
+          <option value="4">4 - Muy buena</option>
+          <option value="3">3 - Buena</option>
+          <option value="2">2 - Regular</option>
+          <option value="1">1 - Mala</option>
+        </select>
+
+        <label for="comentarioQr">Comentario</label>
+        <textarea id="comentarioQr" rows="3" placeholder="Cuéntanos cómo estuvo tu actividad..." required></textarea>
+
+        <label for="fotosQr">Fotos de la actividad (máximo 5)</label>
+        <input type="file" id="fotosQr" accept="image/*" multiple />
+
+        <button type="submit" id="btnEnviarResenaQr" class="btn-rojo">ENVIAR RESEÑA</button>
+      </form>
+      <div id="mensajeResenaQr" class="mensaje-estado"></div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
